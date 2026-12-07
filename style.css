@@ -1,0 +1,278 @@
+
+/* Importing Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap");
+
+
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
+}
+
+
+/* Page Background */
+body {
+    display: flex;
+    padding: 20px 10px;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #5eba72;
+}
+
+
+/* Main Game Container */
+.container {
+    display: flex;
+    width: min(950px, 100%);
+    gap: 50px;
+    padding: 45px 40px;
+    background: #fff;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+
+/* Hangman Section */
+.hangman-box {
+    width: 38%;
+    text-align: center;
+}
+
+.hangman-drawing {
+    width: 100%;
+    max-width: 270px;
+    height: auto;
+    color: #000;
+}
+
+/* Gallows */
+.gallows {
+    fill: none;
+    stroke: #000;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Hangman Body Parts */
+.part {
+    opacity: 0;
+    fill: none;
+    stroke: #000;
+    stroke-width: 7;
+    stroke-linecap: round;
+    transition: opacity 0.2s ease;
+}
+
+.part.visible {
+    opacity: 1;
+}
+
+.hangman-box h1 {
+    font-size: 1.45rem;
+    text-align: center;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+
+
+/* Game Section */
+.game-box {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Word Display */
+.game-box .word-display {
+    gap: 10px;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    min-height: 75px;
+    margin-bottom: 25px;
+}
+
+.word-display .letter {
+    width: 28px;
+    height: 42px;
+    font-size: 1.7rem;
+    text-align: center;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-bottom: 3px solid #000;
+}
+
+.word-display .letter.guessed {
+    border-color: transparent;
+}
+
+
+/* Hint and Guess Counter */
+.game-box h4 {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.game-box h4 b {
+    font-weight: 600;
+}
+
+.game-box .guesses-text b {
+    color: #ff0000;
+}
+
+
+/* Keyboard */
+.game-box .keyboard {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    justify-content: center;
+}
+
+
+/* Buttons */
+:where(.game-modal, .keyboard) button {
+    color: #fff;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+    background: #5eba72;
+    transition: background 0.2s ease;
+}
+
+.keyboard button {
+    padding: 8px 5px;
+    width: calc(100% / 9 - 6px);
+}
+
+.keyboard button:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+:where(.game-modal, .keyboard) button:hover {
+    background: #419b57;
+}
+
+
+/* Game Over Modal */
+.game-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 0 10px;
+    transition: opacity 0.4s ease;
+}
+
+.game-modal.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* Modal Content */
+.game-modal .content {
+    padding: 30px;
+    max-width: 420px;
+    width: 100%;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.result-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.game-modal h4 {
+    font-size: 1.53rem;
+}
+
+.game-modal p {
+    font-size: 1.15rem;
+    margin: 15px 0 30px;
+    font-weight: 500;
+}
+
+.game-modal button {
+    padding: 12px 23px;
+}
+
+
+/* Mobile Compatibility */
+@media (max-width: 782px) {
+
+    .container {
+        flex-direction: column;
+        padding: 30px 20px;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .hangman-box {
+        width: 100%;
+    }
+
+    .hangman-drawing {
+        max-width: 190px;
+    }
+
+    .hangman-box h1 {
+        font-size: 1.3rem;
+        margin-top: 10px;
+    }
+
+    .game-box {
+        width: 100%;
+    }
+
+    .game-box h4 {
+        font-size: 1rem;
+    }
+
+    .word-display .letter {
+        font-size: 1.5rem;
+    }
+
+    .keyboard button {
+        width: calc(100% / 7 - 6px);
+    }
+
+    .game-modal h4 {
+        font-size: 1.45rem;
+    }
+
+    .game-modal p {
+        font-size: 1.1rem;
+    }
+
+}
